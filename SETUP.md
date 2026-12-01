@@ -70,10 +70,38 @@ Supabase **Project Settings → API Keys** (메뉴 이름이 **API** 나 **Data 
 - **푸시**: 사이트 → 읽기 탭 아래 **읽기 알림** → 시각을 정하고 **푸시 알림 켜기**
   - 안드로이드 크롬: 바로 켤 수 있어요
   - 아이폰: iOS 16.4 이상에서 **홈 화면에 추가한 아이콘으로 연 화면**에서만 켤 수 있어요
-- **보내기 확인**: Actions 탭 → `Reading reminders` → **Run workflow** → 로그에 `구독 n개 중 m개에 보내요` 가 나와요
+- **보내기 확인**: Actions 탭 → `Reading reminders` → **Run workflow** → 로그에 `구독 n개 중 m개에 보내요` 가 나와요 (평소에는 7단계의 Supabase가 알림 시각마다 자동으로 실행해요)
   - 한국 시간 12월 1–24일 동안 5분마다 자동으로 돌아요
   - GitHub 예약 실행은 몇 분씩 늦어질 때가 있어서 알림도 그만큼 늦게 올 수 있어요 (90분 안이면 보내요)
   - 그날 장을 이미 읽은 사람에게는 보내지 않아요
+
+## 7. 알림 시각 맞추기 (Supabase가 GitHub 깨우기)
+
+GitHub 예약 실행은 늦거나 건너뛸 때가 있어서, Supabase가 **매분** 확인하다가 알림 시각이 된 사람이 있을 때만
+`Reading reminders` 를 실행시켜요. 그러면 정한 시각부터 1분 안쪽으로 알림이 와요.
+
+1. GitHub **Settings → Developer settings → Fine-grained tokens → Generate new token**
+   - 이름 `luke24-reminders`, 기한 12월 31일까지
+   - Repository access: **Only select repositories → luke-24**
+   - Permissions → Repository: **Actions → Read and write**
+   - Generate token → 토큰 복사 (한 번만 보여요)
+2. Supabase **SQL Editor** 에서 토큰을 Vault 에 저장 (토큰 자리만 바꿔서 Run)
+   ```sql
+   select vault.create_secret('여기에_토큰', 'luke24_github_token', 'GitHub Actions run token');
+   ```
+   실행한 뒤 편집기에 남은 토큰 글자는 지워 주세요.
+3. `supabase/cron.sql` 내용을 전부 붙여넣고 Run
+
+**상태 확인** (SQL Editor)
+```sql
+select (select count(*) from cron.job where jobname = 'luke24-wake' and active) as job_active,
+       (select to_char(at at time zone 'Asia/Seoul', 'MM-DD HH24:MI') from public.luke_wake) as last_wake,
+       (select status_code from net._http_response order by id desc limit 1) as github_status;
+```
+`github_status` 가 `204` 면 GitHub 이 실행 요청을 받은 거예요. `401`/`403` 이면 토큰이 만료됐거나 권한이 부족한 거예요.
+
+**토큰을 바꿀 때**: `select vault.update_secret((select id from vault.secrets where name = 'luke24_github_token'), '새_토큰');`
+**챌린지가 끝나면**: `select cron.unschedule('luke24-wake');`
 
 ## 알아 둘 점
 

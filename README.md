@@ -45,7 +45,8 @@ scripts/build.js, ics.js     정적 빌드 + 5분 단위 캘린더 파일(cal/*.
 scripts/icon.html            아이콘 원본, render-icons.sh 로 PNG 생성
 server.js                    로컬/Node 호스팅용 서버
 .github/workflows/pages.yml      GitHub Pages 자동 배포
-.github/workflows/reminders.yml  12월 1–24일 5분마다 푸시 보내기
+.github/workflows/reminders.yml  푸시 보내기 (Supabase가 알림 시각마다 실행, 5분 예약은 예비)
+supabase/cron.sql            Supabase가 매분 확인해 알림 시각에 GitHub Actions 깨우기
 ```
 
 디자인 방향 정리는 unslop(Damir Sokolovsky, CC BY 4.0)의 절차를 따랐어요.
