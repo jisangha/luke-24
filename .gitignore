@@ -1,0 +1,12 @@
+# 실행하면 생기는 것
+data/
+dist/
+node_modules/
+
+# 로컬 도구 설정
+.claude/
+.DS_Store
+Thumbs.db
+
+# 웹 푸시 비밀 키
+push-keys.local.txt

@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="description" content="12월 1일부터 24일까지 하루 한 장, 누가복음을 함께 읽어요">
+<title>누가복음 24일</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="누가복음 24일">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="누가복음 24일">
+<meta property="og:description" content="12월 1일부터 24일까지 하루 한 장, 누가복음을 함께 읽어요">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --ink-2: #5e554a;
+  --ink-3: #7b7266;
+  --line: rgba(31, 27, 22, .08);
+  --line-2: rgba(31, 27, 22, .16);
+  --fill: #1f1b16;
+  --on-fill: #f7f4ee;
+  --ribbon: #a8321e;
+  --ribbon-deep: #84261a;
+  --ribbon-hi: #c24a33;
+  --select: rgba(168, 50, 30, .09);
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, .05);
+  --shadow-md: 0 8px 24px rgba(31, 27, 22, .08);
+  --serif: "Gowun Batang", "Noto Serif KR", "AppleMyungjo", serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --fs: 18px;
+  --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513;
+    --card: #1c1a18;
+    --raised: #262421;
+    --ink: #efe9de;
+    --ink-2: #aaa398;
+    --ink-3: #8a847a;
+    --line: rgba(239, 233, 222, .08);
+    --line-2: rgba(239, 233, 222, .16);
+    --fill: #efe9de;
+    --on-fill: #161513;
+    --ribbon: #d0583f;
+    --ribbon-deep: #a63f2b;
+    --ribbon-hi: #e47a61;
+    --select: rgba(208, 88, 63, .14);
+    --shadow-sm: none;
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+input { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.i { flex: none; display: block; }
+.num { font-variant-numeric: tabular-nums; }
+
+.app { min-height: 100dvh; position: relative; background: var(--bg); }
+
+/* ── 가름끈 ── */
+.ribbon { position: absolute; display: block; filter: drop-shadow(0 1px 1.2px rgba(31, 27, 22, .28)); pointer-events: none; }
+.ribbon > i {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(90deg, var(--ribbon-deep) 0%, var(--ribbon) 28%, var(--ribbon-hi) 52%, var(--ribbon) 76%, var(--ribbon-deep) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--notch, 8px)), 0 100%);
+}
+
+/* ── 버튼 ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 20px; border-radius: 10px;
+  font-size: 15px; font-weight: 500; white-space: nowrap;
+  transition: background-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--fill); color: var(--on-fill); }
+.btn.secondary { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.block { width: 100%; }
+.btn.lg { height: 52px; }
+.btn.sm { height: 36px; padding: 0 12px; font-size: 14px; border-radius: 8px; gap: 6px; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+.ibtn {
+  width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 10px; color: var(--ink-3);
+  transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.ibtn:active { background: var(--raised); color: var(--ink); }
+
+/* ── 입장 ── */
+.enter { min-height: 100dvh; display: flex; flex-direction: column; padding: 20px var(--gutter) calc(24px + env(safe-area-inset-bottom)); }
+.book {
+  position: relative; height: clamp(220px, 40dvh, 340px); padding: 12px 8px 0 0;
+  -webkit-mask-image: linear-gradient(#000 58%, transparent);
+  mask-image: linear-gradient(#000 58%, transparent);
+}
+.paper {
+  height: 100%; background: var(--card); border-radius: 6px 6px 0 0; padding: 16px 20px 0; overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 3px rgba(31, 27, 22, .06),
+    4px 4px 0 -1px var(--card), 4px 4px 0 0 var(--line-2),
+    8px 8px 0 -1px var(--card), 8px 8px 0 0 var(--line);
+}
+.runhead {
+  display: flex; justify-content: space-between; font-family: var(--serif); font-size: 12px; color: var(--ink-3);
+  padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.ptext { font-family: var(--serif); font-size: 14px; line-height: 1.95; color: var(--ink-2); }
+.ptext sup { font-family: var(--sans); font-size: 11px; line-height: 0; color: var(--ink-3); margin: 0 3px 0 4px; }
+.ptext .drop { float: left; font-size: 54px; line-height: .86; font-weight: 400; color: var(--ink); margin: 6px 12px 0 0; }
+.ptext mark {
+  background: none; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--ribbon); text-decoration-thickness: 1.5px; text-underline-offset: 6px;
+}
+.book .ribbon { top: 0; right: 26%; width: 16px; height: 56%; --notch: 10px; }
+.enter-copy { margin-top: 24px; }
+.enter-copy h1 { font-family: var(--serif); font-size: 32px; line-height: 1.3; font-weight: 400; letter-spacing: -.02em; }
+.enter-copy p { margin-top: 12px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.enter-form { margin-top: auto; padding-top: 28px; }
+.enter-form label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.field {
+  display: block; width: 100%; height: 52px; margin: 8px 0 12px; padding: 0 16px; border-radius: 10px; border: 0;
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); font-size: 16px;
+  transition: box-shadow .15s var(--ease);
+}
+.field::placeholder { color: var(--ink-3); }
+.field:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.hint { margin-top: 12px; font-size: 13px; color: var(--ink-3); text-align: center; }
+
+/* ── 상단 / 탭 ── */
+.top { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--gutter) - 8px) 0 var(--gutter); }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+.brand-mark { width: 8px; height: 16px; background: var(--ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.who { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; border-radius: 10px; font-size: 14px; color: var(--ink-2); }
+.who:active { background: var(--raised); }
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.view { padding: 0 var(--gutter) calc(104px + env(safe-area-inset-bottom)); }
+.tabs {
+  position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 12px; color: var(--ink-3); transition: color .15s var(--ease);
+}
+.tab[aria-current="page"] { color: var(--ink); font-weight: 500; }
+
+.ptitle { padding: 8px 0 20px; }
+.ptitle h1 { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -.01em; }
+.ptitle p { margin-top: 4px; font-size: 13px; color: var(--ink-3); }
+.ptitle.row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+
+/* ── 오늘 ── */
+.today {
+  position: relative; padding: 20px; border-radius: 16px; background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+}
+.today .ribbon { top: -4px; right: 28px; width: 14px; height: 72px; }
+.today-label { font-size: 13px; color: var(--ink-3); }
+.today-title { margin-top: 8px; font-family: var(--serif); font-size: 30px; line-height: 38px; font-weight: 400; letter-spacing: -.01em; }
+.today-theme { margin-top: 4px; font-size: 15px; color: var(--ink-2); padding-right: 32px; }
+.today-meta { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); }
+.today-meta .ok { color: var(--ink); }
+.today .btn { margin-top: 20px; width: 100%; }
+.today-next { margin-top: 12px; font-size: 13px; color: var(--ink-3); text-align: center; }
+
+.links { margin-top: 12px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 12px 0 16px; font-size: 14px; color: var(--ink-2); }
+.link + .link { border-top: 1px solid var(--line); }
+.link b { color: var(--ink); font-weight: 500; }
+.link .i:first-child { color: var(--ink-3); }
+.link .chev { margin-left: auto; color: var(--ink-3); }
+
+.sec { margin-top: 32px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.sec-head h2 { font-size: 17px; font-weight: 500; }
+.sec-head span { font-size: 13px; color: var(--ink-3); }
+
+/* ── 달력 ── */
+.wk, .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.wk span { height: 24px; line-height: 24px; text-align: center; font-size: 12px; color: var(--ink-3); }
+.wk span:first-child { color: var(--ribbon); }
+.c {
+  position: relative; height: 52px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 17px; font-variant-numeric: tabular-nums lining-nums;
+  transition: background-color .15s var(--ease), transform .15s var(--ease);
+}
+button.c:active { transform: scale(.96); }
+.c-future { color: var(--ink-3); }
+.c-missed { color: var(--ink); }
+.c-missed::after { content: ""; position: absolute; bottom: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+.c-read { background: var(--fill); color: var(--on-fill); }
+.c-today { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-weight: 500; }
+.c-read.c-today { box-shadow: none; }
+.c .ribbon { top: -4px; right: 6px; width: 7px; height: 22px; --notch: 4px; }
+.c-out { color: var(--ink-3); opacity: .55; }
+.c-out small { font-family: var(--sans); font-size: 11px; line-height: 1; margin-top: 2px; }
+.legend { display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--ink-3); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg { width: 10px; height: 10px; border-radius: 3px; }
+.lg-read { background: var(--fill); }
+.lg-today { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.lg-missed { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); margin: 0 3px; }
+
+/* ── 모은 구절 / 나눈 구절 ── */
+.vcard { position: relative; padding: 20px 20px 12px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.cards { display: grid; gap: 12px; }
+.vcard .ribbon { top: -4px; right: 20px; width: 10px; height: 28px; --notch: 5px; }
+.vtext { font-family: var(--serif); font-size: 17px; line-height: 1.8; padding-right: 16px; }
+.vmeta { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; color: var(--ink-3); }
+.vref { color: var(--ink-2); font-weight: 500; }
+.vact { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0 0; }
+.vact .sp { flex: 1; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px;
+  font-size: 13px; color: var(--ink-2); background: var(--raised);
+  transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.chip[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); }
+.fcard { display: block; width: 100%; padding: 20px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.fcard .vtext { font-size: 16px; padding-right: 0; }
+
+.empty { padding: 40px 20px; text-align: center; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.empty-title { font-family: var(--serif); font-size: 18px; font-weight: 400; }
+.empty p:not(.empty-title) { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.empty .btn { margin-top: 20px; }
+.note { margin-top: 12px; padding: 16px; border-radius: 12px; background: var(--raised); font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+
+
+/* ── 읽기 ── */
+.rtop {
+  position: sticky; top: 0; z-index: 5; height: 52px; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center;
+  padding: 0 4px; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s var(--ease);
+}
+.rtop.scrolled { border-bottom-color: var(--line); }
+.rtop h2 { text-align: center; font-size: 15px; font-weight: 500; opacity: 0; transition: opacity .2s var(--ease); }
+.rtop.scrolled h2 { opacity: 1; }
+.rtop .ibtn { color: var(--ink-2); margin: 0 auto; }
+.rbody { padding: 12px var(--gutter) calc(160px + env(safe-area-inset-bottom)); }
+.rhead { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: end; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.rnum { font-family: var(--serif); font-size: 84px; line-height: .8; font-weight: 400; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.rbook { font-size: 13px; color: var(--ink-3); }
+.rtheme { margin-top: 4px; font-family: var(--serif); font-size: 20px; line-height: 1.4; font-weight: 400; }
+.rmeta { margin-top: 4px; font-size: 13px; color: var(--ink-3); }
+.verses { list-style: none; padding: 0; margin: 20px 0 0; font-family: var(--serif); font-size: var(--fs); line-height: 1.85; }
+.v {
+  display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; padding: 4px 8px; margin: 0 -8px; border-radius: 8px; cursor: pointer;
+  transition: background-color .2s var(--ease);
+}
+.vn {
+  font-family: var(--sans); font-size: 12px; line-height: 16px; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums;
+  padding-top: calc((var(--fs) * 1.85 - 16px) / 2);
+}
+.v.is-sel { background: var(--select); }
+.v.is-focus { background: var(--raised); }
+.v.is-saved .vt { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ribbon) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: .32em; text-decoration-skip-ink: none; }
+.v.is-saved .vn { color: var(--ribbon); }
+.skel { margin-top: 20px; }
+.skel i { display: block; height: 14px; margin: 14px 0; border-radius: 4px; background: var(--raised); }
+.rend { margin-top: 40px; display: grid; gap: 12px; }
+.done-note { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 10px; font-size: 15px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line-2); }
+.undo { justify-self: center; font-size: 13px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; padding: 4px 8px; }
+.next { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 16px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.next span { display: block; font-size: 12px; color: var(--ink-3); }
+.next b { display: block; margin-top: 2px; font-family: var(--serif); font-size: 16px; font-weight: 400; }
+.next .i { margin-left: auto; color: var(--ink-3); }
+.credit { margin-top: 32px; text-align: center; font-size: 12px; color: var(--ink-3); }
+.err { margin-top: 40px; text-align: center; }
+.err p { font-size: 14px; color: var(--ink-2); margin-bottom: 16px; }
+
+.selbar {
+  position: fixed; z-index: 20; left: 50%; bottom: 0; width: min(480px, 100%);
+  transform: translate(-50%, 110%); visibility: hidden;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card); border-radius: 16px 16px 0 0; box-shadow: 0 0 0 1px var(--line), 0 -8px 24px rgba(31, 27, 22, .08);
+  transition: transform .3s var(--ease), visibility 0s linear .3s;
+}
+.selbar.on { transform: translate(-50%, 0); visibility: visible; transition: transform .3s var(--ease), visibility 0s; }
+.selhead { display: flex; align-items: center; justify-content: space-between; padding: 0 0 4px 8px; }
+.selref { font-size: 14px; font-weight: 500; }
+.selacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.selacts button {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 10px; border-radius: 10px;
+  font-size: 12px; color: var(--ink-2); transition: background-color .15s var(--ease);
+}
+.selacts button .i { color: var(--ink); }
+.selacts button:active { background: var(--raised); }
+
+/* ── 시트 / 토스트 ── */
+.sheet-wrap {
+  position: fixed; z-index: 50; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(20, 18, 15, 0); transition: background-color .3s var(--ease);
+}
+.sheet-wrap.on { background: rgba(20, 18, 15, .36); }
+.sheet {
+  width: min(480px, 100%); max-height: 92dvh; overflow-y: auto; background: var(--card); border-radius: 16px 16px 0 0;
+  padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+  transform: translateY(100%); transition: transform .32s var(--ease);
+}
+.sheet-wrap.on .sheet { transform: none; }
+.grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 4px auto 16px; }
+.sh-title { font-size: 17px; font-weight: 500; }
+.sh-sub { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.sh-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 20px; }
+.sh-name { margin-top: 4px; font-family: var(--serif); font-size: 26px; font-weight: 400; }
+.sh-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.sh-stats div { padding: 12px 16px; border-radius: 12px; background: var(--raised); }
+.sh-stats b { display: block; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.sh-stats span { font-size: 12px; color: var(--ink-3); }
+.card-slot { margin-top: 16px; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--raised); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.card-slot img { display: block; width: 100%; height: 100%; }
+.fs-row { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding: 4px; border-radius: 12px; background: var(--raised); }
+.fs-row button { width: 64px; height: 44px; border-radius: 8px; font-family: var(--serif); color: var(--ink); }
+.fs-row button:active { background: var(--card); }
+.fs-row button[disabled] { color: var(--ink-3); opacity: .5; }
+.fs-row .num { font-size: 15px; color: var(--ink-2); }
+.fs-preview { margin-top: 16px; font-family: var(--serif); line-height: 1.85; color: var(--ink-2); }
+.sh-actions.col { grid-auto-flow: row; }
+.sh-group { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sh-group .sh-actions { margin-top: 12px; }
+.sh-group .note { margin-top: 12px; }
+.sh-h { font-size: 15px; font-weight: 500; }
+.sh-h + .sh-foot { margin-top: 4px; }
+.push-on {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; margin-top: 12px; padding: 0 4px 0 16px;
+  border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 15px; font-weight: 500;
+}
+.push-on > span { display: flex; align-items: center; gap: 8px; }
+.sh-foot { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.sec .links { margin-top: 0; }
+.tfield {
+  display: block; margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: var(--raised); cursor: pointer;
+  transition: box-shadow .15s var(--ease);
+}
+.tfield:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tfield span { display: block; font-size: 13px; color: var(--ink-3); }
+.tfield input {
+  display: block; width: 100%; min-height: 40px; margin-top: 4px; padding: 0; border: 0; background: transparent;
+  font-family: var(--sans); font-size: 28px; line-height: 40px; font-weight: 500; color: var(--ink);
+  font-variant-numeric: tabular-nums; text-align: left; -webkit-appearance: none; appearance: none;
+}
+.tfield input:focus { outline: none; }
+.tfield input::-webkit-date-and-time-value { text-align: left; }
+.tfield input::-webkit-calendar-picker-indicator { opacity: .45; }
+.steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.steps li { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border-radius: 12px; background: var(--raised); font-size: 15px; }
+.steps li b { font-weight: 600; }
+.steps .i { display: inline-block; vertical-align: -3px; margin: 0 2px; }
+.stepn {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+
+#toast {
+  position: fixed; z-index: 60; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  max-width: calc(100% - 40px); padding: 12px 16px; border-radius: 10px;
+  background: var(--fill); color: var(--on-fill); font-size: 14px; white-space: nowrap;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+#toast.high { bottom: calc(160px + env(safe-area-inset-bottom)); }
+
+/* ── 화면 크기별 ──
+   ~360  폴드·플립 커버 화면     600~  펼친 폴더블, 아이패드 미니
+   820~  아이패드 세로, 정사각형에 가까운 폴더블 (두 칸)
+   1024~ 아이패드 가로, 데스크톱 (왼쪽 내비게이션)
+   두 화면 기기(가운데 힌지)는 맨 아래에서 따로 다룬다 */
+@media (hover: hover) {
+  .link:hover, .fcard:hover { background: var(--raised); }
+  .tab:hover { color: var(--ink); }
+  .ibtn:hover { color: var(--ink); background: var(--raised); }
+  button.c-future:hover, button.c-missed:hover { background: var(--raised); }
+}
+.links, .fcard { overflow: hidden; }
+
+@media (max-width: 360px) {
+  :root { --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .c { height: 46px; font-size: 16px; }
+  .wk, .cal { gap: 3px; }
+  .today { padding: 16px; }
+  .today-title { font-size: 26px; line-height: 34px; }
+  .enter-copy h1 { font-size: 28px; }
+  .legend { gap: 12px; }
+}
+
+@media (min-width: 600px) {
+  :root { --maxw: 640px; --gutter: max(32px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .top, .view { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; }
+  .top { padding-right: calc(var(--gutter) - 8px); }
+  .ptitle { padding-top: 16px; }
+  .c { height: 60px; font-size: 19px; }
+  .c .ribbon { right: 8px; height: 24px; }
+
+  .enter { max-width: 560px; margin: 0 auto; justify-content: center; }
+  .book { height: min(320px, 38dvh); }
+  .enter-form { margin-top: 32px; }
+
+  .tabs { left: 0; right: 0; width: auto; transform: none; grid-template-columns: repeat(3, minmax(0, 160px)); justify-content: center; }
+
+  .rtop { padding: 0 max(4px, calc((100% - 720px) / 2)); }
+  .rbody { max-width: calc(680px + 2 * var(--gutter)); margin: 0 auto; }
+  .rnum { font-size: 96px; }
+  .selbar { bottom: calc(16px + env(safe-area-inset-bottom)); width: min(560px, calc(100% - 48px)); border-radius: 16px; padding-bottom: 12px; transform: translate(-50%, calc(100% + 48px)); }
+  .selbar.on { transform: translate(-50%, 0); }
+  #toast.high { bottom: calc(176px + env(safe-area-inset-bottom)); }
+
+  .sheet-wrap { align-items: center; padding: 24px; }
+  .sheet {
+    width: min(520px, 100%); max-height: calc(100dvh - 48px); border-radius: 20px; padding: 24px;
+    transform: translateY(16px) scale(.98); opacity: 0; transition: transform .3s var(--ease), opacity .2s var(--ease);
+  }
+  .sheet-wrap.on .sheet { transform: none; opacity: 1; }
+  .grabber { display: none; }
+}
+
+@media (min-width: 700px) {
+  .cards { display: block; columns: 2; column-gap: 16px; padding-top: 4px; }
+  .cards > * { display: block; width: 100%; margin: 0 0 16px; break-inside: avoid; }
+}
+
+@media (min-width: 820px) {
+  :root { --maxw: 960px; }
+  .ptitle h1 { font-size: 28px; line-height: 36px; }
+  .read-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 48px; align-items: start; }
+  .read-grid > * { grid-column: 1; }
+  .read-grid > .r-cal { grid-column: 2; grid-row: 1 / span 5; margin-top: 16px; }
+  .read-grid > .r-cal .sec-head { min-height: 44px; align-items: center; }
+  .today { padding: 24px; }
+  .today-title { font-size: 34px; line-height: 44px; }
+  .r-comfort { margin-top: 24px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --maxw: 1040px; }
+  #main { padding-left: calc(96px + env(safe-area-inset-left)); }
+  .tabs {
+    top: 0; bottom: 0; left: 0; right: auto; width: calc(96px + env(safe-area-inset-left));
+    grid-template-columns: none; grid-auto-rows: 72px; align-content: start; justify-content: stretch;
+    padding: 88px 0 0 env(safe-area-inset-left); border-top: 0; border-right: 1px solid var(--line);
+  }
+  .tabs::before {
+    content: ""; position: absolute; top: 24px; left: calc(50% + env(safe-area-inset-left) / 2); width: 12px; height: 26px; transform: translateX(-50%);
+    background: var(--ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  }
+  .tab { height: 72px; }
+  .brand-mark { display: none; }
+  .view { padding-bottom: 64px; }
+  #toast { bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .c { height: 64px; }
+}
+@media (min-width: 1200px) {
+  .cards { columns: 3; }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .enter {
+    max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto;
+    column-gap: 72px; align-content: center;
+  }
+  .book { grid-column: 1; grid-row: 1 / span 2; height: min(520px, 68dvh); align-self: center; }
+  .paper { padding: 24px 32px 0; }
+  .runhead { font-size: 13px; margin-bottom: 16px; }
+  .ptext { font-size: 18px; line-height: 2; }
+  .ptext sup { font-size: 12px; }
+  .ptext .drop { font-size: 76px; margin: 8px 16px 0 0; }
+  .enter-copy { grid-column: 2; align-self: end; margin-top: 0; }
+  .enter-copy h1 { font-size: 44px; }
+  .enter-copy p { font-size: 17px; }
+  .enter-form { grid-column: 2; align-self: start; padding-top: 0; }
+}
+
+/* 두 화면 기기 (예: Surface Duo, 화면을 이어 쓰는 폴더블): 힌지를 사이에 두고 두 칸으로 */
+@media (horizontal-viewport-segments: 2) {
+  :root { --hinge: calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px)); }
+  .top, .view { max-width: none; }
+  .read-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: calc(var(--hinge) + 2 * var(--gutter)); align-items: start; }
+  .read-grid > * { grid-column: 1; }
+  .read-grid > .r-cal { grid-column: 2; grid-row: 1 / span 5; margin-top: 16px; }
+  .cards { display: block; columns: 2; column-gap: calc(var(--hinge) + 2 * var(--gutter)); }
+  .cards > * { display: block; width: 100%; margin: 0 0 16px; break-inside: avoid; }
+  .rbody { max-width: env(viewport-segment-width 0 0, 680px); margin: 0; }
+}
+
+/* ── 첫 등장 ── */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.enter > * { animation: rise .5s var(--ease) both; }
+.enter > *:nth-child(2) { animation-delay: .05s; }
+.enter > *:nth-child(3) { animation-delay: .1s; }
+.view-in { animation: rise .35s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="enter" class="enter" hidden>
+    <div class="book" aria-hidden="true">
+      <div class="paper">
+        <div class="runhead"><span>누가복음</span><span>1</span></div>
+        <p class="ptext"><span class="drop">1</span><sup>1</sup>우리 중에 이루어진 사실에 대하여 <sup>2</sup>처음부터 말씀의 목격자 되고 일군 된 자들의 전하여 준 그대로 내력을 저술하려고 붓을 든 사람이 많은지라 <sup>3</sup>그 모든 일을 근원부터 자세히 미루어 살핀 나도 데오빌로 각하에게 <mark>차례대로 써 보내는 것이 좋은줄 알았노니</mark> <sup>4</sup>이는 각하로 그 배운 바의 확실함을 알게 하려 함이로라</p>
+      </div>
+      <span class="ribbon"><i></i></span>
+    </div>
+    <div class="enter-copy">
+      <h1>하루 한 장,<br>성탄까지 누가복음</h1>
+      <p>12월 1일부터 24일까지, 날마다 한 장씩 함께 읽어요. 읽은 날을 표시하고, 마음에 남은 구절은 모아 두었다가 나눌 수 있어요.</p>
+    </div>
+    <form id="enter-form" class="enter-form" autocomplete="off" novalidate>
+      <label for="name">이름</label>
+      <input id="name" class="field" name="name" maxlength="20" placeholder="함께 읽는 사람들에게 보일 이름" enterkeyhint="go" autocapitalize="off" spellcheck="false">
+      <button class="btn primary block lg" type="submit">들어가기</button>
+      <p class="hint" id="enter-hint"></p>
+    </form>
+  </section>
+
+  <section id="main" hidden>
+    <header class="top">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>누가복음 24일</div>
+      <button class="who" data-act="me" aria-label="내 이름과 기록">
+        <span id="who-name"></span><span class="avatar" id="who-av" aria-hidden="true"></span>
+      </button>
+    </header>
+    <main id="view" class="view"></main>
+    <nav class="tabs" aria-label="화면">
+      <button class="tab" data-act="tab" data-arg="read"></button>
+      <button class="tab" data-act="tab" data-arg="verses"></button>
+      <button class="tab" data-act="tab" data-arg="together"></button>
+    </nav>
+  </section>
+
+  <section id="reader" hidden>
+    <header class="rtop" id="rtop">
+      <button class="ibtn" data-act="back" aria-label="뒤로"></button>
+      <h2 id="rtitle"></h2>
+      <button class="ibtn" data-act="fontsheet" aria-label="글자 크기"></button>
+    </header>
+    <div id="rbody" class="rbody"></div>
+  </section>
+
+  <div id="selbar" class="selbar" role="region" aria-label="선택한 구절">
+    <div class="selhead">
+      <span class="selref" id="selref"></span>
+      <button class="ibtn" data-act="selclear" aria-label="선택 해제"></button>
+    </div>
+    <div class="selacts">
+      <button data-act="sel" data-arg="save"></button>
+      <button data-act="sel" data-arg="share"></button>
+      <button data-act="sel" data-arg="image"></button>
+      <button data-act="sel" data-arg="copy"></button>
+    </div>
+  </div>
+
+  <div id="sheet" class="sheet-wrap" hidden><div class="sheet" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+
+// ── 설정 ──
+const START = new Date(2026, 11, 1); // 2026년 12월 1일
+const STATIC_BUILD = false; // scripts/build.js 가 GitHub Pages용으로 true로 바꾼다 (서버 API 확인을 건너뜀)
+const CFG = window.LUKE24_CONFIG || {};
+const hasSupabase = () => !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+const DAYS = 24;
+const WD = '일월화수목금토';
+
+// 장마다 붙인 짧은 제목 (n = 절 수)
+const LUKE = [null,
+  { t: '요한과 예수의 탄생 예고', n: 80 },
+  { t: '베들레헴, 구유에 누인 아기', n: 52 },
+  { t: '광야에서 외치는 소리', n: 38 },
+  { t: '광야의 시험과 나사렛 회당', n: 44 },
+  { t: '깊은 데로 가서 그물을 내리라', n: 39 },
+  { t: '평지에서 하신 말씀', n: 49 },
+  { t: '백부장의 믿음, 향유를 부은 여인', n: 50 },
+  { t: '씨 뿌리는 비유', n: 56 },
+  { t: '오병이어와 변화산', n: 62 },
+  { t: '선한 사마리아인', n: 42 },
+  { t: '기도를 가르치심', n: 54 },
+  { t: '어리석은 부자', n: 59 },
+  { t: '좁은 문', n: 35 },
+  { t: '큰 잔치의 비유', n: 35 },
+  { t: '잃은 양과 돌아온 아들', n: 32 },
+  { t: '불의한 청지기, 부자와 나사로', n: 31 },
+  { t: '돌아와 감사한 한 사람', n: 37 },
+  { t: '끈질긴 과부와 세리의 기도', n: 43 },
+  { t: '삭개오, 예루살렘 입성', n: 48 },
+  { t: '가이사의 것은 가이사에게', n: 47 },
+  { t: '과부의 두 렙돈', n: 38 },
+  { t: '마지막 만찬과 겟세마네', n: 71 },
+  { t: '십자가', n: 56 },
+  { t: '빈 무덤, 엠마오 가는 길', n: 53 },
+];
+
+const ICONS = {
+  back: '<path d="m15 18-6-6 6-6"/>',
+  chev: '<path d="m9 18 6-6-6-6"/>',
+  book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  type: '<path d="M21 14h-5"/><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"/><path d="M4.5 13h6"/><path d="m3 16 4.5-9 4.5 9"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+  calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  more: '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+};
+const ic = (n, s = 20) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const ribbon = () => '<span class="ribbon" aria-hidden="true"><i></i></span>';
+
+// ── 도우미 ──
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const cleanName = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 20);
+const keyOf = (s) => cleanName(s).toLowerCase();
+const clampCh = (n) => Math.min(DAYS, Math.max(1, n));
+const params = new URLSearchParams(location.search);
+
+function now() {
+  const q = params.get('today'); // 미리보기용: ?today=2026-12-09
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) {
+    const [y, m, d] = q.split('-').map(Number);
+    const t = new Date();
+    return new Date(y, m - 1, d, t.getHours(), t.getMinutes());
+  }
+  return new Date();
+}
+function dayNo() {
+  const t = now();
+  return Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - START) / 864e5) + 1;
+}
+const md = (ts) => { const d = new Date(ts); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+const hm = (ts) => new Date(ts).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
+function refOf(ch, vs) {
+  vs = [...vs].sort((a, b) => a - b);
+  const parts = [];
+  let s = vs[0], p = vs[0];
+  for (let i = 1; i <= vs.length; i++) {
+    if (vs[i] === p + 1) { p = vs[i]; continue; }
+    parts.push(s === p ? `${s}` : `${s}–${p}`);
+    s = p = vs[i];
+  }
+  return `누가복음 ${ch}:${parts.join(', ')}`;
+}
+
+// ── 저장소: 서버가 있으면 서버, 없으면 이 기기 ──
+async function fetchChapterDirect(ch) {
+  const r = await fetch(`https://bolls.life/get-text/KRV/42/${ch}/`);
+  if (!r.ok) throw new Error('bible');
+  const raw = await r.json();
+  return raw.map((v) => ({ v: v.verse, t: String(v.text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() }));
+}
+async function cachedChapter(ch, loader) {
+  const k = `luke24.krv.${ch}`;
+  const hit = LS.get(k, null);
+  if (hit) return hit;
+  const data = await loader(ch);
+  LS.set(k, data);
+  return data;
+}
+
+const ServerStore = {
+  mode: 'server',
+  async post(url, body) {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`${r.status}`);
+    return r.json();
+  },
+  join: (name) => ServerStore.post('/api/join', { name }),
+  state: (name) => ServerStore.post('/api/state', { name }),
+  setRead: (name, chapter, done) => ServerStore.post('/api/read', { name, chapter, done }),
+  addVerse: (name, chapter, verses, shared) => ServerStore.post('/api/verses/add', { name, chapter, verses, shared }),
+  setShared: (name, id, shared) => ServerStore.post('/api/verses/share', { name, id, shared }),
+  removeVerse: (name, id) => ServerStore.post('/api/verses/remove', { name, id }),
+  chapter: (ch) => cachedChapter(ch, async (c) => {
+    const r = await fetch(`/api/bible/${c}`);
+    if (!r.ok) throw new Error('bible');
+    return r.json();
+  }),
+};
+
+// Supabase: 표에 직접 접근하지 않고 supabase/schema.sql 의 함수(RPC)만 부른다
+const SupabaseStore = {
+  mode: 'server',
+  async rpc(fn, args) {
+    const key = CFG.supabaseAnonKey;
+    const headers = { 'content-type': 'application/json', apikey: key };
+    if (key.startsWith('eyJ')) headers.authorization = `Bearer ${key}`; // 예전 anon 키(JWT)만 Authorization에 넣는다
+    const r = await fetch(`${CFG.supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/${fn}`, { method: 'POST', headers, body: JSON.stringify(args) });
+    if (!r.ok) throw new Error(`${fn} ${r.status}`);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  },
+  join: (name) => SupabaseStore.rpc('luke_join', { p_name: name }),
+  state: (name) => SupabaseStore.rpc('luke_state', { p_name: name }),
+  setRead: (name, chapter, done) => SupabaseStore.rpc('luke_set_read', { p_name: name, p_chapter: chapter, p_done: done }),
+  async addVerse(name, chapter, verses, shared) {
+    const all = await SupabaseStore.chapter(chapter);
+    const vs = [...verses].sort((a, b) => a - b);
+    const text = vs.map((n) => all.find((v) => v.v === n)?.t).filter(Boolean).join(' ');
+    return SupabaseStore.rpc('luke_add_verse', { p_name: name, p_chapter: chapter, p_verses: vs, p_text: text, p_shared: !!shared });
+  },
+  setShared: (name, id, shared) => SupabaseStore.rpc('luke_set_shared', { p_name: name, p_id: id, p_shared: shared }),
+  removeVerse: (name, id) => SupabaseStore.rpc('luke_remove_verse', { p_name: name, p_id: id }),
+  chapter: (ch) => cachedChapter(ch, fetchChapterDirect),
+};
+
+const LocalStore = {
+  mode: 'local',
+  k: (name) => `luke24.local.${keyOf(name)}`,
+  load(name) { return LS.get(this.k(name), { name: cleanName(name), read: {}, verses: [] }); },
+  put(u) { LS.set(this.k(u.name), u); return this.out(u); },
+  out(u) {
+    const verses = [...u.verses].sort((a, b) => b.createdAt - a.createdAt);
+    return {
+      me: { name: u.name, read: u.read },
+      people: 1,
+      verses,
+      feed: verses.filter((v) => v.shared).map((v) => ({ ...v, mine: true })),
+    };
+  },
+  async join(name) { const u = this.load(name); u.name = cleanName(name); return this.put(u); },
+  async state(name) { return this.out(this.load(name)); },
+  async setRead(name, ch, done) {
+    const u = this.load(name);
+    if (done) u.read[ch] = Date.now(); else delete u.read[ch];
+    return this.put(u);
+  },
+  async addVerse(name, ch, verses, shared) {
+    const u = this.load(name);
+    verses = [...verses].sort((a, b) => a - b);
+    const same = u.verses.find((v) => v.chapter === ch && v.verses.join() === verses.join());
+    if (same) { if (shared) same.shared = true; return this.put(u); }
+    const all = await this.chapter(ch);
+    const text = verses.map((n) => all.find((v) => v.v === n)?.t).filter(Boolean).join(' ');
+    u.verses.push({ id: Math.random().toString(36).slice(2, 10), name: u.name, chapter: ch, verses, text, shared: !!shared, createdAt: Date.now() });
+    return this.put(u);
+  },
+  async setShared(name, id, shared) {
+    const u = this.load(name);
+    const v = u.verses.find((x) => x.id === id);
+    if (v) v.shared = !!shared;
+    return this.put(u);
+  },
+  async removeVerse(name, id) {
+    const u = this.load(name);
+    u.verses = u.verses.filter((x) => x.id !== id);
+    return this.put(u);
+  },
+  chapter: (ch) => cachedChapter(ch, fetchChapterDirect),
+};
+
+// ── 상태 ──
+const S = {
+  store: null,
+  name: null,
+  data: null,
+  tab: LS.get('luke24.tab', 'read'),
+  size: LS.get('luke24.size', 18),
+  reader: null,
+  mainScroll: 0,
+  card: null,
+};
+const SIZES = [15, 16, 17, 18, 20, 22, 24];
+document.documentElement.style.setProperty('--fs', `${S.size}px`);
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.toggle('high', !!S.reader && $('#selbar').classList.contains('on'));
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+// ── 시트 ──
+function openSheet(html) {
+  const w = $('#sheet');
+  w.querySelector('.sheet').innerHTML = `<div class="grabber"></div>${html}`;
+  w.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
+}
+function closeSheet() {
+  const w = $('#sheet');
+  if (w.hidden) return;
+  w.classList.remove('on');
+  setTimeout(() => { if (!w.classList.contains('on')) w.hidden = true; }, 320);
+}
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
+
+// ── 화면 전환 ──
+function route() {
+  if (!S.name || !S.data) {
+    $('#main').hidden = true; $('#reader').hidden = true; $('#enter').hidden = false;
+    $('#enter-hint').textContent = S.store.mode === 'server'
+      ? '같은 이름으로 들어오면 다른 기기에서도 이어서 읽을 수 있어요'
+      : '지금은 이 기기에만 기록돼요';
+    return;
+  }
+  $('#enter').hidden = true;
+  if (!S.reader) { $('#main').hidden = false; renderMain(true); }
+}
+
+function renderMain(animate) {
+  $('#who-name').textContent = S.name;
+  $('#who-av').textContent = [...S.name][0] || '';
+  const tabs = { read: ['book', '읽기'], verses: ['bookmark', '모은 구절'], together: ['users', '나눔'] };
+  document.querySelectorAll('.tab').forEach((b) => {
+    const [icon, label] = tabs[b.dataset.arg];
+    b.innerHTML = `${ic(icon, 22)}<span>${label}</span>`;
+    b.toggleAttribute('aria-current', false);
+    if (b.dataset.arg === S.tab) b.setAttribute('aria-current', 'page');
+  });
+  const v = $('#view');
+  v.innerHTML = S.tab === 'verses' ? viewVerses() : S.tab === 'together' ? viewTogether() : viewRead();
+  if (animate) { v.classList.remove('view-in'); void v.offsetWidth; v.classList.add('view-in'); }
+}
+
+// ── 읽기 탭 ──
+function viewRead() {
+  const d = dayNo();
+  const read = S.data.me.read;
+  const readCount = Object.keys(read).length;
+  const t = now();
+  let title, sub, card;
+
+  if (d < 1) {
+    title = '12월 1일에 시작해요';
+    sub = `시작까지 ${1 - d}일`;
+    card = todayCard(1, '첫날 읽을 곳', '미리 읽기');
+  } else if (d > DAYS) {
+    const left = DAYS - readCount;
+    title = left ? `${left}장이 남았어요` : '스물네 장을 모두 읽었어요';
+    sub = `${readCount} / ${DAYS}장 읽음`;
+    const nextCh = [...Array(DAYS)].map((_, i) => i + 1).find((n) => !read[n]);
+    card = nextCh ? todayCard(nextCh, '이어서 읽을 곳', '읽기') : '';
+  } else {
+    title = `${t.getMonth() + 1}월 ${t.getDate()}일 ${WD[t.getDay()]}요일`;
+    sub = `${d}일째 · 성탄까지 ${25 - d}일`;
+    card = todayCard(d);
+  }
+
+  const missed = [];
+  for (let n = 1; n < Math.min(d, DAYS + 1); n++) if (!read[n]) missed.push(n);
+  const links = [];
+  if (missed.length && d >= 1) {
+    links.push(`<button class="link" data-act="open" data-arg="${missed[0]}">${ic('clock', 18)}<span>밀린 장 <b>${missed.length}개</b> · ${missed.slice(0, 4).map((n) => `${n}장`).join(', ')}${missed.length > 4 ? ' …' : ''}</span>${ic('chev', 18).replace('class="i"', 'class="i chev"')}</button>`);
+  }
+  const fresh = S.data.feed.filter((v) => { const age = Date.now() - v.createdAt; return !v.mine && age >= 0 && age < 864e5; }).length;
+  if (S.store.mode === 'server' && fresh) {
+    links.push(`<button class="link" data-act="tab" data-arg="together">${ic('users', 18)}<span>오늘 새로 나눈 구절 <b>${fresh}개</b></span>${ic('chev', 18).replace('class="i"', 'class="i chev"')}</button>`);
+  }
+
+  // 넓은 화면에서는 왼쪽(오늘 · 링크 · 편하게 읽기)과 오른쪽(달력) 두 칸으로 나뉜다
+  return `
+    <div class="read-grid">
+      <div class="ptitle r-title"><h1>${title}</h1><p>${sub}</p></div>
+      ${card ? `<div class="r-today">${card}</div>` : ''}
+      ${links.length ? `<div class="links r-links">${links.join('')}</div>` : ''}
+      <section class="sec r-cal" aria-label="12월 달력">
+        <div class="sec-head"><h2>12월</h2><span class="num">${readCount} / ${DAYS}장</span></div>
+        ${calendar(d)}
+        <div class="legend"><span><i class="lg lg-read"></i>읽음</span><span><i class="lg lg-today"></i>오늘</span><span><i class="lg lg-missed"></i>밀린 장</span></div>
+      </section>
+      ${comfortSection(d)}
+    </div>`;
+}
+
+function comfortSection(d) {
+  const chev = ic('chev', 18).replace('class="i"', 'class="i chev"');
+  const rows = [];
+  if (d <= DAYS) {
+    const pt = LS.get('luke24.push', null), rt = LS.get('luke24.remind', null);
+    const label = pt ? `매일 ${timeLabel(pt)} 푸시 알림` : rt ? `매일 ${timeLabel(rt)} 캘린더 알림` : '원하는 시각에 매일 알림';
+    rows.push(`<button class="link" data-act="remind">${ic('bell', 18)}<span><b>읽기 알림</b> · ${label}</span>${chev}</button>`);
+  }
+  if (!isStandalone()) {
+    rows.push(`<button class="link" data-act="install">${ic('phone', 18)}<span><b>홈 화면에 추가</b> · 앱처럼 바로 열려요</span>${chev}</button>`);
+  }
+  if (!rows.length) return '';
+  return `<section class="sec r-comfort"><div class="sec-head"><h2>편하게 읽기</h2></div><div class="links">${rows.join('')}</div></section>`;
+}
+
+// ── 읽기 알림 (캘린더) ──
+// 캘린더 파일은 하루 전체 5분 단위로 미리 만들어 둔다 (scripts/ics.js). 고른 시각은 5분 단위로 맞춘다.
+const pad2 = (n) => String(n).padStart(2, '0');
+function snapTime(v) {
+  const [h, m] = String(v || '07:00').split(':').map(Number);
+  let mins = Math.round(((h || 0) * 60 + (m || 0)) / 5) * 5;
+  if (mins >= 1440) mins = 1435;
+  return `${pad2(Math.floor(mins / 60))}${pad2(mins % 60)}`;
+}
+const toInputTime = (t) => `${t.slice(0, 2)}:${t.slice(2)}`;
+function timeLabel(t) {
+  const h = Number(t.slice(0, 2));
+  return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${t.slice(2)}`;
+}
+const siteUrl = () => location.origin + location.pathname.replace(/index\.html$/, '');
+function googleCalUrl(t) {
+  const d = clampCh(dayNo());
+  const y = START.getFullYear();
+  const start = Number(t.slice(0, 2)) * 60 + Number(t.slice(2));
+  const end = start + 15; // 자정을 넘기면 다음 날로
+  const stamp = (day, mins) => `${y}12${pad2(day)}T${pad2(Math.floor(mins / 60))}${pad2(mins % 60)}00`;
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: '누가복음 하루 한 장',
+    dates: `${stamp(d, start)}/${end >= 1440 ? stamp(d + 1, end - 1440) : stamp(d, end)}`,
+    ctz: 'Asia/Seoul',
+    recur: `RRULE:FREQ=DAILY;COUNT=${DAYS - d + 1}`,
+    details: `오늘 읽을 장을 열어 보세요\n${siteUrl()}`,
+  });
+  return `https://calendar.google.com/calendar/render?${q}`;
+}
+function remindSheet() {
+  const t = LS.get('luke24.remindTime', '0700');
+  const push = pushBlock();
+  openSheet(`
+    <p class="sh-title">읽기 알림</p>
+    <p class="sh-sub">12월 24일까지 매일 정한 시각에 알려 드려요. 알림을 누르면 이 사이트가 열려요.</p>
+    <label class="tfield">
+      <span>알림 시각</span>
+      <input type="time" id="rtime" value="${toInputTime(t)}" step="300">
+    </label>
+    <p class="sh-foot" id="rlabel">${remindLabel(t)}</p>
+    ${push}
+    <div class="sh-group">
+      <p class="sh-h">캘린더에 넣기</p>
+      <p class="sh-foot">폰 캘린더에 24일치 일정을 한 번에 넣어요. 아이폰은 ‘모두 추가’를 눌러 주세요. 시각을 바꾸려면 이전 일정을 지우고 다시 넣어 주세요.</p>
+      <div class="sh-actions">
+        <a class="btn ${push ? 'secondary' : 'primary'}" id="rics" href="cal/luke24-${t}.ics" data-act="rset">${ic('calendar', 18)}캘린더에 추가</a>
+        <a class="btn secondary" id="rgoogle" href="${esc(googleCalUrl(t))}" target="_blank" rel="noopener" data-act="rset">구글 캘린더</a>
+      </div>
+    </div>`);
+}
+const remindLabel = (t) => `매일 ${timeLabel(t)} · 5분 단위로 맞춰져요`;
+function syncRemind(snapInput) {
+  const input = $('#rtime');
+  if (!input) return;
+  const t = snapTime(input.value);
+  if (snapInput) input.value = toInputTime(t);
+  LS.set('luke24.remindTime', t);
+  $('#rics').href = `cal/luke24-${t}.ics`;
+  $('#rgoogle').href = googleCalUrl(t);
+  $('#rlabel').textContent = remindLabel(t);
+  if (snapInput && LS.get('luke24.push', null) && LS.get('luke24.push') !== t) pushRetime(t);
+}
+
+// ── 웹 푸시 ──
+// 구독 정보와 시각을 Supabase에 저장하면, GitHub Actions(scripts/send-push.js)가 5분마다 확인해서 보낸다.
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const pushReady = () => hasSupabase() && !!CFG.vapidPublicKey;
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function b64urlToBytes(s) {
+  const bin = atob((s + '='.repeat((4 - (s.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+async function pushSubscription(create) {
+  const reg = await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub && create) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlToBytes(CFG.vapidPublicKey) });
+  return sub;
+}
+async function pushSave(sub, t) {
+  const j = sub.toJSON();
+  await SupabaseStore.rpc('luke_push_subscribe', { p_name: S.name, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_time: t });
+  LS.set('luke24.push', t);
+}
+async function pushOn() {
+  const t = LS.get('luke24.remindTime', '0700');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { toast('알림이 허용되지 않았어요'); remindSheet(); return; }
+  try {
+    await pushSave(await pushSubscription(true), t);
+    toast(`매일 ${timeLabel(t)}에 푸시 알림이 와요`);
+  } catch {
+    toast('푸시 알림을 켜지 못했어요. 잠시 뒤 다시 해 주세요');
+  }
+  remindSheet();
+  if (!S.reader) renderMain(false);
+}
+async function pushOff(silent) {
+  try {
+    const sub = await pushSubscription(false);
+    if (sub) {
+      await SupabaseStore.rpc('luke_push_unsubscribe', { p_endpoint: sub.endpoint }).catch(() => {});
+      await sub.unsubscribe();
+    }
+  } catch {}
+  LS.del('luke24.push');
+  if (silent) return;
+  toast('푸시 알림을 껐어요');
+  remindSheet();
+  if (!S.reader) renderMain(false);
+}
+async function pushRetime(t) {
+  try {
+    const sub = await pushSubscription(false);
+    if (!sub) return;
+    await pushSave(sub, t);
+    const el = $('#push-time');
+    if (el) el.textContent = `매일 ${timeLabel(t)}에 와요`;
+    toast(`푸시 알림을 ${timeLabel(t)}로 바꿨어요`);
+    if (!S.reader) renderMain(false);
+  } catch {
+    toast('푸시 알림 시각을 바꾸지 못했어요');
+  }
+}
+function pushBlock() {
+  if (!pushReady()) return '';
+  let body;
+  if (!pushSupported()) {
+    body = isIOS() && !isStandalone()
+      ? `<p class="note">아이폰은 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 연 화면에서 푸시 알림을 켤 수 있어요.</p><div class="sh-actions"><button class="btn secondary" data-act="install">${ic('phone', 18)}홈 화면에 추가하는 방법</button></div>`
+      : '<p class="note">이 브라우저는 푸시 알림을 지원하지 않아요. 아래 캘린더 알림을 써 주세요.</p>';
+  } else if (Notification.permission === 'denied') {
+    body = '<p class="note">이 사이트의 알림이 차단돼 있어요. 브라우저나 폰 설정에서 알림을 허용하면 켤 수 있어요.</p>';
+  } else if (LS.get('luke24.push', null) && Notification.permission === 'granted') {
+    body = `<div class="push-on"><span>${ic('check', 18)}<span id="push-time">매일 ${timeLabel(LS.get('luke24.push'))}에 와요</span></span><button class="undo" data-act="pushoff">끄기</button></div>`;
+  } else {
+    body = `<div class="sh-actions"><button class="btn primary" data-act="pushon">${ic('bell', 18)}푸시 알림 켜기</button></div>`;
+  }
+  return `<div class="sh-group"><p class="sh-h">푸시 알림</p><p class="sh-foot">이 폰으로 바로 알림이 와요. 그날 장을 이미 읽었으면 오지 않아요.</p>${body}</div>`;
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'rtime') syncRemind(false); });
+document.addEventListener('change', (e) => { if (e.target.id === 'rtime') syncRemind(true); });
+
+// ── 홈 화면에 추가 ──
+let installEvt = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+addEventListener('appinstalled', () => { installEvt = null; if (S.data && !S.reader) renderMain(false); });
+function isStandalone() {
+  return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+}
+async function installApp() {
+  if (installEvt) {
+    installEvt.prompt();
+    try { await installEvt.userChoice; } catch {}
+    installEvt = null;
+    return;
+  }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const steps = ios
+    ? [`사파리 아래쪽의 공유 버튼 ${ic('share', 16)}을 눌러요`, '목록에서 <b>홈 화면에 추가</b>를 골라요', '오른쪽 위 <b>추가</b>를 누르면 끝이에요']
+    : [`크롬 오른쪽 위의 메뉴 ${ic('more', 16)}를 눌러요`, '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 골라요', '<b>설치</b>를 누르면 끝이에요'];
+  openSheet(`
+    <p class="sh-title">홈 화면에 추가</p>
+    <p class="sh-sub">추가해 두면 앱처럼 아이콘을 눌러 바로 열 수 있어요.</p>
+    <ol class="steps">${steps.map((s, i) => `<li><span class="stepn">${i + 1}</span><span>${s}</span></li>`).join('')}</ol>
+    ${ios ? '<p class="sh-foot">카카오톡에서 링크를 열었다면 먼저 오른쪽 아래 메뉴에서 ‘Safari로 열기’를 눌러 주세요.</p>' : '<p class="sh-foot">삼성 인터넷은 아래쪽 메뉴에서 ‘현재 페이지 추가’ → ‘홈 화면’을 골라요.</p>'}`);
+}
+
+function todayCard(ch, label, cta) {
+  const done = S.data.me.read[ch];
+  const info = LUKE[ch];
+  const d = dayNo();
+  const isToday = ch === d;
+  label ||= done ? '오늘 읽은 곳' : '오늘 읽을 곳';
+  const meta = done
+    ? `<span class="ok">${ic('check', 16)}</span><span class="ok">읽음</span><span>·</span><span>${hm(done)}</span>`
+    : `<span class="num">${info.n}절</span>`;
+  const next = isToday && done && ch < DAYS ? `<p class="today-next">내일은 ${ch + 1}장 · ${LUKE[ch + 1].t}</p>` : '';
+  return `
+    <article class="today">
+      ${ribbon()}
+      <p class="today-label">${label}</p>
+      <h2 class="today-title">누가복음 ${ch}장</h2>
+      <p class="today-theme">${info.t}</p>
+      <p class="today-meta">${meta}</p>
+      <button class="btn ${done ? 'secondary' : 'primary'}" data-act="open" data-arg="${ch}">${done ? '다시 읽기' : (cta || '읽기 시작')}</button>
+      ${next}
+    </article>`;
+}
+
+function calendar(d) {
+  const read = S.data.me.read;
+  const first = START.getDay();
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<span class="c"></span>';
+  for (let n = 1; n <= DAYS; n++) {
+    const isRead = !!read[n];
+    const state = isRead ? 'read' : n === d ? 'today' : n < d ? 'missed' : 'future';
+    const cls = `c c-${state}${n === d ? ' c-today' : ''}`;
+    const label = isRead ? '읽음' : n === d ? '오늘' : n < d ? '아직 안 읽음' : '';
+    cells += `<button class="${cls}" data-act="open" data-arg="${n}" aria-label="12월 ${n}일, ${n}장 ${label}">${n}${n === d ? ribbon() : ''}</button>`;
+  }
+  const rem = (7 - ((first + DAYS) % 7)) % 7;
+  for (let i = 1; i <= rem; i++) {
+    const n = DAYS + i;
+    cells += `<span class="c c-out">${n}${n === 25 ? '<small>성탄</small>' : ''}</span>`;
+  }
+  return `<div class="wk" aria-hidden="true">${[...WD].map((w) => `<span>${w}</span>`).join('')}</div><div class="cal">${cells}</div>`;
+}
+
+// ── 모은 구절 탭 ──
+function viewVerses() {
+  const list = S.data.verses;
+  const shared = list.filter((v) => v.shared).length;
+  if (!list.length) {
+    return `
+      <div class="ptitle"><h1>모은 구절</h1><p>아직 없음</p></div>
+      <div class="empty">
+        <p class="empty-title">아직 모은 구절이 없어요</p>
+        <p>읽다가 마음에 남는 절을 누르면 모아 두거나 함께 읽는 사람들에게 나눌 수 있어요.</p>
+        <button class="btn secondary sm" data-act="open" data-arg="${clampCh(dayNo())}">오늘 장 읽기</button>
+      </div>`;
+  }
+  return `
+    <div class="ptitle"><h1>모은 구절</h1><p class="num">${list.length}개 · 함께 나눈 구절 ${shared}개</p></div>
+    <div class="cards">${list.map((v) => `
+      <article class="vcard">
+        ${ribbon()}
+        <p class="vtext">${esc(v.text)}</p>
+        <div class="vmeta"><span class="vref">${refOf(v.chapter, v.verses)}</span><span>·</span><span>${md(v.createdAt)}</span></div>
+        <div class="vact">
+          <button class="chip" data-act="vshare" data-arg="${v.id}" aria-pressed="${v.shared}">${v.shared ? `${ic('users', 16)}함께 나누는 중` : '나만 보기'}</button>
+          <span class="sp"></span>
+          <button class="ibtn" data-act="vimage" data-arg="${v.id}" aria-label="이미지로 보내기">${ic('image', 18)}</button>
+          <button class="ibtn" data-act="vsend" data-arg="${v.id}" aria-label="글로 보내기">${ic('share', 18)}</button>
+          <button class="ibtn" data-act="vdel" data-arg="${v.id}" aria-label="지우기">${ic('trash', 18)}</button>
+        </div>
+      </article>`).join('')}</div>`;
+}
+
+// ── 나눔 탭: 서로 나눈 구절만 보여 준다 (누가 읽었는지는 보여 주지 않음) ──
+function viewTogether() {
+  const feed = S.data.feed;
+  const sub = S.store.mode === 'server' ? `함께 읽는 사람 ${S.data.people}명` : '이 기기에만 기록 중';
+  return `
+    <div class="ptitle row">
+      <div><h1>나눈 구절</h1><p class="num">${sub}</p></div>
+      <button class="btn secondary sm" data-act="invite">${ic('link', 16)}초대 링크</button>
+    </div>
+    ${S.store.mode === 'local' ? '<p class="note">지금은 이 기기에만 기록되고 있어요. 서버에 올려 두면 함께 읽는 사람들이 나눈 구절이 여기에 모여요.</p>' : ''}
+    <section class="${feed.length ? 'cards' : ''}">
+      ${feed.length ? feed.map((v) => `
+        <button class="fcard" data-act="open" data-arg="${v.chapter}" data-focus="${v.verses[0]}">
+          <p class="vtext">${esc(v.text)}</p>
+          <div class="vmeta"><span class="vref">${refOf(v.chapter, v.verses)}</span><span>·</span><span>${esc(v.name)}</span><span>·</span><span>${md(v.createdAt)}</span></div>
+        </button>`).join('') : '<div class="empty"><p class="empty-title">아직 나눈 구절이 없어요</p><p>읽다가 절을 누르고 함께 나누기를 고르면 여기에 보여요.</p></div>'}
+    </section>`;
+}
+
+// ── 읽기 화면 ──
+const rbody = $('#rbody');
+$('[data-act="back"]').innerHTML = ic('back', 22);
+$('[data-act="fontsheet"]').innerHTML = ic('type', 22);
+$('[data-act="selclear"]').innerHTML = ic('x', 18);
+const SEL = { save: ['bookmark', '모아 두기'], share: ['users', '함께 나누기'], image: ['image', '이미지'], copy: ['copy', '복사'] };
+document.querySelectorAll('[data-act="sel"]').forEach((b) => { const [i, l] = SEL[b.dataset.arg]; b.innerHTML = `${ic(i, 22)}<span>${l}</span>`; });
+
+async function openReader(ch, focus) {
+  ch = clampCh(ch);
+  if (!S.reader) {
+    S.mainScroll = scrollY;
+    history.pushState({ reader: true }, '');
+  }
+  S.reader = { ch, verses: null, sel: new Set() };
+  $('#main').hidden = true;
+  $('#reader').hidden = false;
+  $('#rtitle').textContent = `누가복음 ${ch}장`;
+  updateSel();
+  rbody.innerHTML = `${readerHead(ch)}<div class="skel">${'<i></i>'.repeat(9)}</div>`;
+  scrollTo(0, 0);
+  onScroll();
+  try {
+    const verses = await S.store.chapter(ch);
+    if (!S.reader || S.reader.ch !== ch) return;
+    S.reader.verses = verses;
+    renderReader();
+    if (focus) {
+      const el = rbody.querySelector(`.v[data-v="${focus}"]`);
+      if (el) {
+        el.scrollIntoView({ block: 'center' });
+        el.classList.add('is-focus');
+        setTimeout(() => el.classList.remove('is-focus'), 1600);
+      }
+    }
+  } catch {
+    if (!S.reader || S.reader.ch !== ch) return;
+    rbody.innerHTML = `${readerHead(ch)}<div class="err"><p>본문을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.</p><button class="btn secondary sm" data-act="open" data-arg="${ch}">다시 시도</button></div>`;
+  }
+}
+
+function readerHead(ch, verses) {
+  const n = verses ? verses.length : LUKE[ch].n;
+  const mins = verses ? Math.max(1, Math.round(verses.reduce((a, v) => a + v.t.length, 0) / 500)) : null;
+  return `
+    <div class="rhead">
+      <span class="rnum">${ch}</span>
+      <div>
+        <p class="rbook">누가복음 · 12월 ${ch}일</p>
+        <h1 class="rtheme">${LUKE[ch].t}</h1>
+        <p class="rmeta num">${n}절${mins ? ` · 약 ${mins}분` : ''}</p>
+      </div>
+    </div>`;
+}
+
+function savedSet(ch) {
+  const s = new Set();
+  S.data.verses.filter((v) => v.chapter === ch).forEach((v) => v.verses.forEach((n) => s.add(n)));
+  return s;
+}
+
+function renderReader() {
+  const { ch, verses, sel } = S.reader;
+  const saved = savedSet(ch);
+  const done = S.data.me.read[ch];
+  rbody.innerHTML = `
+    ${readerHead(ch, verses)}
+    <ol class="verses">
+      ${verses.map((v) => `<li class="v${saved.has(v.v) ? ' is-saved' : ''}${sel.has(v.v) ? ' is-sel' : ''}" data-v="${v.v}"><span class="vn">${v.v}</span><span class="vt">${esc(v.t)}</span></li>`).join('')}
+    </ol>
+    <div class="rend">
+      ${done
+        ? `<div class="done-note">${ic('check', 18)}${md(done)}에 읽었어요</div><button class="undo" data-act="unread">읽음 표시 지우기</button>`
+        : `<button class="btn primary block lg" data-act="markread">${ch}장 다 읽었어요</button>`}
+      ${ch < DAYS ? `<button class="next" data-act="open" data-arg="${ch + 1}"><div><span>다음 장</span><b>${ch + 1}장 · ${LUKE[ch + 1].t}</b></div>${ic('chev', 18)}</button>` : ''}
+    </div>
+    <p class="credit">본문 개역한글</p>`;
+}
+
+function closeReader() {
+  S.reader = null;
+  updateSel();
+  closeSheet();
+  $('#reader').hidden = true;
+  $('#main').hidden = false;
+  renderMain(false);
+  scrollTo(0, S.mainScroll || 0);
+}
+
+function toggleVerse(n) {
+  const r = S.reader;
+  if (!r || !r.verses) return;
+  r.sel.has(n) ? r.sel.delete(n) : r.sel.add(n);
+  rbody.querySelector(`.v[data-v="${n}"]`)?.classList.toggle('is-sel', r.sel.has(n));
+  updateSel();
+}
+function updateSel() {
+  const r = S.reader;
+  const bar = $('#selbar');
+  if (!r || !r.sel.size) { bar.classList.remove('on'); return; }
+  $('#selref').textContent = refOf(r.ch, r.sel);
+  bar.classList.add('on');
+}
+function clearSel() {
+  if (!S.reader) return;
+  S.reader.sel.clear();
+  rbody.querySelectorAll('.v.is-sel').forEach((el) => el.classList.remove('is-sel'));
+  updateSel();
+}
+function selPayload() {
+  const r = S.reader;
+  const vs = [...r.sel].sort((a, b) => a - b);
+  return { ch: r.ch, vs, ref: refOf(r.ch, vs), text: vs.map((n) => r.verses.find((v) => v.v === n)?.t).join(' ') };
+}
+
+function onScroll() { $('#rtop').classList.toggle('scrolled', scrollY > 72); }
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('popstate', () => { if (S.reader) closeReader(); });
+
+// ── 공유 ──
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    return ok;
+  }
+}
+async function sendText(ref, text) {
+  const body = `${text}\n— ${ref} (개역한글)`;
+  if (navigator.share) {
+    try { await navigator.share({ text: body }); } catch {}
+    return;
+  }
+  if (await copyText(body)) toast('복사했어요');
+}
+
+function wrapLines(g, text, maxW) {
+  const lines = [];
+  let cur = '';
+  for (const w of text.split(' ')) {
+    const t = cur ? `${cur} ${w}` : w;
+    if (g.measureText(t).width <= maxW) { cur = t; continue; }
+    if (cur) lines.push(cur);
+    if (g.measureText(w).width > maxW) {
+      let part = '';
+      for (const ch of w) {
+        if (g.measureText(part + ch).width > maxW) { lines.push(part); part = ch; } else part += ch;
+      }
+      cur = part;
+    } else cur = w;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+async function makeCard(ref, text) {
+  const serif = '"Gowun Batang", serif';
+  const sans = '"Pretendard Variable", Pretendard, sans-serif';
+  try { await Promise.all([document.fonts.load(`400 56px ${serif}`, text), document.fonts.load(`500 32px ${sans}`, ref)]); } catch {}
+  const W = 1080, H = 1350, M = 112;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f7f4ee'; g.fillRect(0, 0, W, H);
+
+  // 가름끈
+  const rx = W - 216, rw = 44, rh = 320;
+  const grad = g.createLinearGradient(rx, 0, rx + rw, 0);
+  grad.addColorStop(0, '#84261a'); grad.addColorStop(.28, '#a8321e'); grad.addColorStop(.52, '#c24a33');
+  grad.addColorStop(.76, '#a8321e'); grad.addColorStop(1, '#84261a');
+  g.save();
+  g.shadowColor = 'rgba(31,27,22,.28)'; g.shadowBlur = 6; g.shadowOffsetY = 3;
+  g.beginPath(); g.moveTo(rx, 0); g.lineTo(rx + rw, 0); g.lineTo(rx + rw, rh); g.lineTo(rx + rw / 2, rh - 24); g.lineTo(rx, rh); g.closePath();
+  g.fillStyle = grad; g.fill();
+  g.restore();
+
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = '#5e554a';
+  g.font = `500 34px ${sans}`;
+  g.fillText(ref, M, 200);
+
+  // 본문: 영역에 맞을 때까지 글자 크기를 줄인다
+  const maxW = W - M * 2, top = 280, bottom = H - 240;
+  let size = 62, lines;
+  for (; size >= 34; size -= 2) {
+    g.font = `400 ${size}px ${serif}`;
+    lines = wrapLines(g, text, maxW);
+    if (lines.length * size * 1.7 <= bottom - top) break;
+  }
+  const lh = size * 1.7;
+  const maxLines = Math.floor((bottom - top) / lh);
+  if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] += ' …'; }
+  const blockH = lines.length * lh;
+  let y = top + Math.max(0, (bottom - top - blockH) / 2.4) + size;
+  g.fillStyle = '#1f1b16';
+  for (const ln of lines) { g.fillText(ln, M, y); y += lh; }
+
+  g.fillStyle = 'rgba(31,27,22,.12)';
+  g.fillRect(M, H - 176, maxW, 2);
+  g.fillStyle = '#7b7266';
+  g.font = `400 30px ${sans}`;
+  g.fillText('누가복음 24일 · 개역한글', M, H - 112);
+  g.textAlign = 'right';
+  const t = now();
+  g.fillText(`${t.getFullYear()}. ${t.getMonth() + 1}. ${t.getDate()}`, W - M, H - 112);
+  return c;
+}
+
+async function openCardSheet(ref, text) {
+  openSheet(`<p class="sh-title">이미지로 보내기</p><p class="sh-sub">${esc(ref)}</p><div class="card-slot" id="card-slot"></div><div class="sh-actions" id="card-actions"></div>`);
+  const canvas = await makeCard(ref, text);
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+  if (S.card?.url) URL.revokeObjectURL(S.card.url);
+  const url = URL.createObjectURL(blob);
+  const fname = `${ref.replace(/[^0-9A-Za-z가-힣]+/g, '-')}.png`;
+  const file = new File([blob], fname, { type: 'image/png' });
+  S.card = { url, file, ref };
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  const slot = $('#card-slot'), actions = $('#card-actions');
+  if (!slot) return;
+  slot.innerHTML = `<img src="${url}" alt="${esc(ref)} 구절 카드">`;
+  actions.innerHTML = `
+    ${canShare ? `<button class="btn primary" data-act="sendimg">${ic('share', 18)}보내기</button>` : ''}
+    <a class="btn ${canShare ? 'secondary' : 'primary'}" href="${url}" download="${fname}">${ic('download', 18)}저장</a>`;
+}
+
+// ── 시트 내용 ──
+function meSheet() {
+  const readCount = Object.keys(S.data.me.read).length;
+  openSheet(`
+    <p class="sh-sub">들어온 이름</p>
+    <p class="sh-name">${esc(S.name)}</p>
+    <div class="sh-stats">
+      <div><b>${readCount}</b><span>읽은 장 / ${DAYS}</span></div>
+      <div><b>${S.data.verses.length}</b><span>모은 구절</span></div>
+    </div>
+    <p class="note">${S.store.mode === 'server' ? '같은 이름으로 들어오면 다른 기기에서도 이어서 읽을 수 있어요. 이름이 같으면 기록도 함께 쓰니 다른 사람과 겹치지 않게 정해 주세요.' : '지금은 이 기기에만 기록되고 있어요.'}</p>
+    <div class="sh-actions"><button class="btn secondary" data-act="logout">${ic('logout', 18)}다른 이름으로 들어가기</button></div>`);
+}
+function fontSheet() {
+  const i = SIZES.indexOf(S.size);
+  openSheet(`
+    <p class="sh-title">글자 크기</p>
+    <div class="fs-row">
+      <button data-act="fs" data-arg="-1" aria-label="작게" ${i <= 0 ? 'disabled' : ''} style="font-size:15px">가</button>
+      <span class="num">${S.size}</span>
+      <button data-act="fs" data-arg="1" aria-label="크게" ${i >= SIZES.length - 1 ? 'disabled' : ''} style="font-size:22px">가</button>
+    </div>
+    <p class="fs-preview" style="font-size:${S.size}px">처음부터 말씀의 목격자 되고 일군 된 자들의 전하여 준 그대로</p>`);
+}
+function confirmDelete(id) {
+  const v = S.data.verses.find((x) => x.id === id);
+  if (!v) return;
+  openSheet(`
+    <p class="sh-title">이 구절을 지울까요</p>
+    <p class="sh-sub">${refOf(v.chapter, v.verses)}${v.shared ? ' · 함께 나눈 목록에서도 사라져요' : ''}</p>
+    <div class="sh-actions">
+      <button class="btn secondary" data-act="closesheet">그대로 두기</button>
+      <button class="btn primary" data-act="vdelok" data-arg="${id}">지우기</button>
+    </div>`);
+}
+
+// ── 동작 ──
+async function act(fn, okMsg) {
+  try {
+    S.data = await fn();
+    if (okMsg) toast(okMsg);
+    return true;
+  } catch {
+    toast('저장하지 못했어요. 잠시 뒤 다시 해 주세요');
+    return false;
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) {
+    const v = e.target.closest('.v');
+    if (v && S.reader) toggleVerse(Number(v.dataset.v));
+    return;
+  }
+  const a = el.dataset.act, arg = el.dataset.arg;
+  const verse = () => S.data.verses.find((x) => x.id === arg);
+
+  switch (a) {
+    case 'tab':
+      S.tab = arg; LS.set('luke24.tab', arg);
+      renderMain(true); scrollTo(0, 0);
+      if (arg === 'together') refresh();
+      break;
+    case 'open':
+      openReader(Number(arg), Number(el.dataset.focus) || null);
+      break;
+    case 'back':
+      history.state?.reader ? history.back() : closeReader();
+      break;
+    case 'me': meSheet(); break;
+    case 'logout':
+      if (LS.get('luke24.push', null)) pushOff(true); // 이 기기의 푸시는 이전 이름에 묶여 있으니 끈다
+      LS.del('luke24.name'); S.name = null; S.data = null;
+      closeSheet(); route();
+      break;
+    case 'fontsheet': fontSheet(); break;
+    case 'fs': {
+      const i = Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(S.size) + Number(arg)));
+      S.size = SIZES[i]; LS.set('luke24.size', S.size);
+      document.documentElement.style.setProperty('--fs', `${S.size}px`);
+      fontSheet();
+      break;
+    }
+    case 'closesheet': closeSheet(); break;
+    case 'markread': {
+      const ch = S.reader.ch;
+      if (await act(() => S.store.setRead(S.name, ch, true))) {
+        renderReader();
+        toast(`${ch}장 읽음`);
+      }
+      break;
+    }
+    case 'unread':
+      if (await act(() => S.store.setRead(S.name, S.reader.ch, false))) renderReader();
+      break;
+    case 'selclear': clearSel(); break;
+    case 'sel': {
+      const p = selPayload();
+      if (arg === 'copy') {
+        if (await copyText(`${p.text}\n— ${p.ref} (개역한글)`)) toast('복사했어요');
+        clearSel();
+      } else if (arg === 'image') {
+        openCardSheet(p.ref, p.text);
+      } else {
+        const shared = arg === 'share';
+        const msg = shared
+          ? (S.store.mode === 'server' ? '함께 읽는 사람들에게 나눴어요' : '모아 두었어요 · 서버에 올리면 함께 보여요')
+          : '모은 구절에 담았어요';
+        if (await act(() => S.store.addVerse(S.name, p.ch, p.vs, shared))) { S.reader.sel.clear(); renderReader(); updateSel(); toast(msg); }
+      }
+      break;
+    }
+    case 'vshare': {
+      const v = verse(); if (!v) break;
+      if (await act(() => S.store.setShared(S.name, v.id, !v.shared), v.shared ? '나만 보도록 바꿨어요' : '함께 읽는 사람들에게 나눴어요')) renderMain(false);
+      break;
+    }
+    case 'vimage': { const v = verse(); if (v) openCardSheet(refOf(v.chapter, v.verses), v.text); break; }
+    case 'vsend': { const v = verse(); if (v) sendText(refOf(v.chapter, v.verses), v.text); break; }
+    case 'vdel': confirmDelete(arg); break;
+    case 'vdelok':
+      if (await act(() => S.store.removeVerse(S.name, arg), '지웠어요')) { closeSheet(); renderMain(false); }
+      break;
+    case 'sendimg':
+      if (S.card) { try { await navigator.share({ files: [S.card.file], text: S.card.ref }); } catch {} }
+      break;
+    case 'remind': remindSheet(); break;
+    case 'rset':
+      syncRemind(true);
+      LS.set('luke24.remind', LS.get('luke24.remindTime', '0700'));
+      setTimeout(() => { if (!S.reader) renderMain(false); }, 400);
+      break;
+    case 'install': installApp(); break;
+    case 'pushon': pushOn(); break;
+    case 'pushoff': pushOff(false); break;
+    case 'invite': {
+      const url = siteUrl();
+      const text = '12월 1일부터 24일까지, 하루 한 장 누가복음을 함께 읽어요';
+      if (navigator.share) { try { await navigator.share({ title: '누가복음 24일', text, url }); } catch {} }
+      else if (await copyText(`${text}\n${url}`)) toast('초대 링크를 복사했어요');
+      break;
+    }
+  }
+});
+
+$('#enter-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = $('#name');
+  const name = cleanName(input.value);
+  if (!name) { input.focus(); toast('이름을 적어 주세요'); return; }
+  const btn = e.target.querySelector('button');
+  btn.disabled = true; btn.textContent = '들어가는 중';
+  try {
+    S.data = await S.store.join(name);
+    S.name = S.data.me.name;
+    LS.set('luke24.name', S.name);
+    route();
+  } catch {
+    toast('들어가지 못했어요. 잠시 뒤 다시 해 주세요');
+  } finally {
+    btn.disabled = false; btn.textContent = '들어가기';
+  }
+});
+
+async function refresh() {
+  if (!S.name || document.hidden) return;
+  try {
+    S.data = await S.store.state(S.name);
+    if (!S.reader && $('#sheet').hidden) renderMain(false);
+  } catch {}
+}
+setInterval(() => { if (S.tab === 'together' && !S.reader) refresh(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+(async function init() {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (hasSupabase()) {
+    S.store = SupabaseStore;
+  } else {
+    const ok = !STATIC_BUILD && await fetch('/api/health', { cache: 'no-store' }).then((r) => r.ok).catch(() => false);
+    S.store = ok ? ServerStore : LocalStore;
+  }
+  S.name = LS.get('luke24.name', null);
+  if (S.name) {
+    try { S.data = await S.store.join(S.name); S.name = S.data.me.name; } catch { S.data = null; }
+  }
+  route();
+})();
+</script>
+</body>
+</html>

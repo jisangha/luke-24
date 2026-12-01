@@ -1,0 +1,37 @@
+# 읽기 알림(웹 푸시) 보내기. 12월 1~24일(한국 시간) 동안 5분마다 돈다.
+# 필요한 Secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_SERVICE_ROLE_KEY, VAPID_PRIVATE_KEY
+# 설정 전에는 아무것도 보내지 않고 바로 끝난다.
+# GitHub 예약 실행은 몇 분씩 늦어질 수 있어서, 알림도 그만큼 늦게 올 수 있다.
+name: Reading reminders
+
+on:
+  schedule:
+    - cron: '*/5 15-23 30 11 *'  # 한국 12/1 00:00–08:59 (UTC 11/30 15–23시)
+    - cron: '*/5 * 1-23 12 *'    # 한국 12/1 09:00 – 12/24 08:59
+    - cron: '*/5 0-14 24 12 *'   # 한국 12/24 09:00–23:59
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reminders
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install web-push
+        run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+      - name: Send
+        run: node scripts/send-push.js
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

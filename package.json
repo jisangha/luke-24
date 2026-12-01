@@ -1,0 +1,15 @@
+{
+  "name": "luke-24",
+  "version": "0.2.0",
+  "private": true,
+  "description": "12월 1일부터 24일까지 하루 한 장 누가복음 함께 읽기",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "build": "node scripts/build.js",
+    "icons": "bash scripts/render-icons.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

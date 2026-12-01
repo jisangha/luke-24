@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- 아이콘 원본. scripts/render-icons.sh 가 이 파일을 크기별 PNG로 찍는다.
+     ?kind=app     홈 화면 아이콘 (종이 + 24 + 가름끈, 가장자리까지 꽉 참)
+     ?kind=ribbon  파비콘 (가름끈만, 투명 배경) -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=block&text=24">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg id="app" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="satin" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#84261a"/>
+      <stop offset=".28" stop-color="#a8321e"/>
+      <stop offset=".52" stop-color="#c24a33"/>
+      <stop offset=".76" stop-color="#a8321e"/>
+      <stop offset="1" stop-color="#84261a"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-10%" width="200%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1f1b16" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#f7f4ee"/>
+  <text x="222" y="352" text-anchor="middle" font-family="Gowun Batang" font-size="252" fill="#1f1b16" letter-spacing="-8">24</text>
+  <g filter="url(#shadow)">
+    <polygon points="372,0 420,0 420,262 396,238 372,262" fill="url(#satin)"/>
+  </g>
+</svg>
+<svg id="ribbon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <linearGradient id="satin2" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#84261a"/>
+      <stop offset=".3" stop-color="#a8321e"/>
+      <stop offset=".55" stop-color="#c24a33"/>
+      <stop offset=".8" stop-color="#a8321e"/>
+      <stop offset="1" stop-color="#84261a"/>
+    </linearGradient>
+  </defs>
+  <polygon points="9,1 23,1 23,31 16,25 9,31" fill="url(#satin2)"/>
+</svg>
+<script>
+  const kind = new URLSearchParams(location.search).get('kind') || 'app';
+  document.getElementById('app').style.display = kind === 'app' ? 'block' : 'none';
+  document.getElementById('ribbon').style.display = kind === 'ribbon' ? 'block' : 'none';
+</script>
+</body>
+</html>
