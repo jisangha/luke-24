@@ -159,6 +159,11 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- ── 권한: 앱(anon)은 위 함수만 부를 수 있다 ──
+-- 새 프로젝트에서 "Grant API access to new tables automatically" 가 꺼져 있어도 동작하도록 직접 준다.
+grant usage on schema public to anon, authenticated, service_role;
+-- 푸시 보내기(GitHub Actions, service_role 키)는 구독 표를 읽고 고치고, 오늘 읽었는지 확인한다
+grant select, update, delete on public.luke_push to service_role;
+grant select on public.luke_users to service_role;
 revoke execute on function public.luke_ensure(text) from public, anon, authenticated;
 grant execute on function
   public.luke_state(text),
